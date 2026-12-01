@@ -42,7 +42,7 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
         <span></span>
       </button>
       <a class="brand" href={routes.home[locale]}>
-        <span class="name">Andrés F. Villamil-Lozano</span>
+        <span class="name">Andrés F. <span class="nowrap">Villamil-Lozano</span></span>{" "}
         <span class="meta">({t.pronoun}) · {t.profession}</span>
       </a>
       <div class="lang-switch" aria-label={t.languageLabel}>
@@ -98,15 +98,20 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
 
   .brand {
     flex: 1;
+    min-width: 0;
     text-decoration: none;
     color: var(--color-accent-dark);
-    font-size: clamp(1.5rem, 5.5vw, 2.6rem);
+    font-size: clamp(1.3rem, 5.5vw, 2.6rem);
     line-height: 1.2;
   }
 
   .name {
     font-variant: small-caps;
     font-weight: 700;
+  }
+
+  .nowrap {
+    white-space: nowrap;
   }
 
   .meta {
@@ -147,6 +152,7 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
     color: var(--color-text-muted);
     padding-top: 0.25rem;
     margin-left: auto;
+    flex-shrink: 0;
   }
 
   .lang-switch a {
