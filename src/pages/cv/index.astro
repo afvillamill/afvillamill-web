@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="CV">
+  <h1>Currículum Vitae</h1>
+
+  <section>
+    <h2>Formación</h2>
+    <ul class="timeline">
+      <li>
+        <strong>Doctorado en Filosofía de la Ciencia</strong> — UNAM (mención honorífica).
+        Tesis sobre el «lado oscuro» de las certezas wittgensteinianas y los prejuicios implícitos.
+      </li>
+      <li>
+        <strong>Maestría en Filosofía</strong> — UNAM (2019–2022). Tesis sobre Wittgenstein y la
+        fenomenología.
+      </li>
+      <li>
+        <strong>Maestría en Filosofía</strong> — Universidad Nacional de Colombia (2014–2017).
+        Corporalidad y autismo infantil desde la fenomenología.
+      </li>
+      <li>
+        <strong>Licenciatura en Filosofía</strong> — Universidad Nacional de Colombia (2009–2013).
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Otras distinciones</h2>
+    <ul class="timeline">
+      <li>
+        Becario del Programa de Estudiantes Asociados, Instituto de Investigaciones Filosóficas
+        (IIFs), UNAM (2020–2026).
+      </li>
+      <li>Admitido a la Especialización en Derechos Humanos, Facultad de Derecho, UNAM.</li>
+    </ul>
+  </section>
+
+  <p><a href="/cv/cv-andres-villamil.pdf">Descargar CV en PDF</a> (próximamente)</p>
+</BaseLayout>
+
+<style>
+  section {
+    margin-top: 2rem;
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+  }
+
+  .timeline li {
+    border-left: 3px solid var(--color-border);
+    padding-left: 1rem;
+    margin-bottom: 1.25rem;
+  }
+</style>
