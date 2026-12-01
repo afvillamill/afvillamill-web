@@ -1,6 +1,6 @@
 # afvillamill.com
 
-Sitio profesional de Andrés Villamil, construido con [Astro](https://astro.build) y desplegado en GitHub Pages bajo el dominio `afvillamill.com`.
+Sitio profesional de Andrés F. Villamil-Lozano, construido con [Astro](https://astro.build) y desplegado en GitHub Pages bajo el dominio `afvillamill.com`.
 
 ## Estructura
 
