@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="CV">
+  <h1>Curriculum Vitae</h1>
+
+  <section>
+    <h2>Education</h2>
+    <ul class="timeline">
+      <li>
+        <strong>PhD in Philosophy of Science</strong> — UNAM (with honors).
+        Dissertation on the "dark side" of Wittgensteinian certainties and implicit bias.
+      </li>
+      <li>
+        <strong>Master's in Philosophy</strong> — UNAM (2019–2022). Thesis on Wittgenstein and
+        phenomenology.
+      </li>
+      <li>
+        <strong>Master's in Philosophy</strong> — National University of Colombia (2014–2017).
+        Corporeality and childhood autism from a phenomenological perspective.
+      </li>
+      <li>
+        <strong>Undergraduate degree in Philosophy</strong> — National University of Colombia
+        (2009–2013).
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Other distinctions</h2>
+    <ul class="timeline">
+      <li>
+        Fellow of the Associated Students Program, Institute of Philosophical Research (IIFs),
+        UNAM (2020–2026).
+      </li>
+      <li>Admitted to the Specialization in Human Rights, UNAM Faculty of Law.</li>
+    </ul>
+  </section>
+
+  <p><a href="/cv/cv-andres-villamil.pdf">Download CV as PDF</a> (coming soon)</p>
+</BaseLayout>
+
+<style>
+  section {
+    margin-top: 2rem;
+  }
+
+  .timeline {
+    list-style: none;
+    padding: 0;
+  }
+
+  .timeline li {
+    border-left: 3px solid var(--color-border);
+    padding-left: 1rem;
+    margin-bottom: 1.25rem;
+  }
+</style>

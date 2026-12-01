@@ -1,9 +1,14 @@
 ---
+import { getLocaleFromPath, useTranslations } from '../i18n/ui';
+
+const currentPath = new URL(Astro.request.url).pathname;
+const locale = getLocaleFromPath(currentPath);
+const t = useTranslations(locale);
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
-  <p>&copy; {year} Andrés Villamil. Todos los derechos reservados.</p>
+  <p>&copy; {year} Andrés Villamil. {t.footer}</p>
 </footer>
 
 <style>

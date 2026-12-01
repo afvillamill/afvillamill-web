@@ -1,37 +1,51 @@
 ---
-const links = [
-  { href: '/', label: 'Presentación' },
-  { href: '/investigacion/', label: 'Investigación' },
-  { href: '/publicaciones/', label: 'Publicaciones' },
-  { href: '/docencia/', label: 'Docencia' },
-  { href: '/actividades/', label: 'Actividades' },
-  { href: '/divulgacion/', label: 'Divulgación' },
-  { href: '/cv/', label: 'CV' },
-  { href: '/contacto/', label: 'Contacto' },
-];
+import { routes, getRouteKeyFromPath } from '../i18n/routes';
+import { getLocaleFromPath, useTranslations } from '../i18n/ui';
 
 const currentPath = new URL(Astro.request.url).pathname;
+const locale = getLocaleFromPath(currentPath);
+const t = useTranslations(locale);
+
+const navLinks = [
+  { key: 'home', href: routes.home[locale] },
+  { key: 'research', href: routes.research[locale] },
+  { key: 'publications', href: routes.publications[locale] },
+  { key: 'teaching', href: routes.teaching[locale] },
+  { key: 'activities', href: routes.activities[locale] },
+  { key: 'outreach', href: routes.outreach[locale] },
+  { key: 'cv', href: routes.cv[locale] },
+  { key: 'contact', href: routes.contact[locale] },
+] as const;
 
 function isActive(href: string): boolean {
-  if (href === '/') return currentPath === '/';
+  if (href === '/' || href === '/en/') return currentPath === href;
   return currentPath.startsWith(href);
 }
+
+const routeKey = getRouteKeyFromPath(currentPath);
+const esHref = routeKey ? routes[routeKey].es : '/';
+const enHref = routeKey ? routes[routeKey].en : '/en/';
 ---
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href="/">Andrés Villamil</a>
+    <a class="brand" href={routes.home[locale]}>Andrés Villamil</a>
     <ul class="plain links">
       {
-        links.map((link) => (
+        navLinks.map((link) => (
           <li>
             <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
-              {link.label}
+              {t.nav[link.key]}
             </a>
           </li>
         ))
       }
     </ul>
+    <div class="lang-switch" aria-label={t.languageLabel}>
+      <a href={esHref} aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
+      <span aria-hidden="true">/</span>
+      <a href={enHref} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+    </div>
   </div>
 </nav>
 
@@ -78,6 +92,24 @@ function isActive(href: string): boolean {
   .links a[aria-current='page'] {
     color: var(--color-accent-dark);
     border-bottom-color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .lang-switch a {
+    text-decoration: none;
+    color: var(--color-text-muted);
+  }
+
+  .lang-switch a[aria-current='page'] {
+    color: var(--color-accent-dark);
     font-weight: 700;
   }
 </style>
