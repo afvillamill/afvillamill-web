@@ -10,7 +10,7 @@ export const defaultLocale: Locale = 'es';
 export const ui = {
   es: {
     nav: {
-      home: 'Presentación',
+      home: 'Sobre mí',
       research: 'Investigación',
       publications: 'Publicaciones',
       teaching: 'Docencia',
@@ -22,10 +22,14 @@ export const ui = {
     siteDescription: 'Andrés F. Villamil-Lozano — Doctor en Filosofía de la Ciencia (UNAM)',
     footer: 'Todos los derechos reservados.',
     languageLabel: 'Idioma',
+    pronoun: 'él',
+    profession: 'filósofo',
+    menuLabel: 'Menú',
+    photoPlaceholder: 'Espacio para imagen',
   },
   en: {
     nav: {
-      home: 'Home',
+      home: 'About me',
       research: 'Research',
       publications: 'Publications',
       teaching: 'Teaching',
@@ -37,6 +41,10 @@ export const ui = {
     siteDescription: 'Andrés F. Villamil-Lozano — PhD in Philosophy of Science (UNAM)',
     footer: 'All rights reserved.',
     languageLabel: 'Language',
+    pronoun: 'he',
+    profession: 'philosopher',
+    menuLabel: 'Menu',
+    photoPlaceholder: 'Image placeholder',
   },
 } as const;
 

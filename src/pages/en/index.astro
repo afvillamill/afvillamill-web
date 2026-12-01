@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
 ---
 
-<BaseLayout title="Home">
-  <h1>Andrés F. Villamil-Lozano</h1>
+<BaseLayout title="About me">
+  <PhotoSlot />
   <p class="subtitle">PhD in Philosophy of Science · UNAM</p>
 
   <section>
@@ -24,6 +25,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </p>
   </section>
 
+  <div class="areas">
   <section>
     <h2>Areas of specialization</h2>
     <ul>
@@ -42,16 +44,38 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <li>Theories of punishment and anti-punitivism</li>
     </ul>
   </section>
+  </div>
 </BaseLayout>
 
 <style>
   .subtitle {
     color: var(--color-text-muted);
     font-style: italic;
-    margin-top: -0.5rem;
+    text-align: center;
   }
 
   section {
     margin-top: 2.5rem;
+  }
+
+  .areas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .areas section {
+    margin-top: 0;
+  }
+
+  .areas h2 {
+    margin-top: 0;
+  }
+
+  @media (max-width: 640px) {
+    .areas {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

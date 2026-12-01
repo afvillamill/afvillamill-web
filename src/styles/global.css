@@ -49,6 +49,7 @@ h3 {
 
 main {
   max-width: var(--max-width);
+  display: flow-root;
   margin: 0 auto;
   padding: 2.5rem 1.5rem 4rem;
 }

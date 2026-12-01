@@ -29,8 +29,29 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href={routes.home[locale]}>Andrés F. Villamil-Lozano</a>
-    <ul class="plain links">
+    <div class="top-row">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="nav-links"
+        aria-expanded="false"
+        aria-label={t.menuLabel}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="brand" href={routes.home[locale]}>
+        <span class="name">Andrés F. Villamil-Lozano</span>
+        <span class="meta">({t.pronoun}) · {t.profession}</span>
+      </a>
+      <div class="lang-switch" aria-label={t.languageLabel}>
+        <a href={esHref} aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
+        <span aria-hidden="true">/</span>
+        <a href={enHref} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+      </div>
+    </div>
+    <ul class="plain links" id="nav-links">
       {
         navLinks.map((link) => (
           <li>
@@ -41,13 +62,18 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
         ))
       }
     </ul>
-    <div class="lang-switch" aria-label={t.languageLabel}>
-      <a href={esHref} aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
-      <span aria-hidden="true">/</span>
-      <a href={enHref} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
-    </div>
   </div>
 </nav>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const links = document.getElementById('nav-links');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    links?.classList.toggle('open', !open);
+  });
+</script>
 
 <style>
   .nav {
@@ -64,11 +90,29 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
     gap: 0.75rem;
   }
 
+  .top-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
   .brand {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--color-accent-dark);
+    flex: 1;
     text-decoration: none;
+    color: var(--color-accent-dark);
+    font-size: clamp(1.5rem, 5.5vw, 2.6rem);
+    line-height: 1.2;
+  }
+
+  .name {
+    font-variant: small-caps;
+    font-weight: 700;
+  }
+
+  .meta {
+    font-weight: 400;
+    color: var(--color-text-muted);
+    white-space: nowrap;
   }
 
   .links {
@@ -101,6 +145,8 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
     align-items: center;
     font-size: 0.85rem;
     color: var(--color-text-muted);
+    padding-top: 0.25rem;
+    margin-left: auto;
   }
 
   .lang-switch a {
@@ -111,5 +157,52 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
   .lang-switch a[aria-current='page'] {
     color: var(--color-accent-dark);
     font-weight: 700;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0 0.55rem;
+      border: 1px solid var(--color-border);
+      border-radius: 0;
+      background-color: var(--color-bg);
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 2px;
+      background-color: var(--color-accent-dark);
+    }
+
+    .links {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .links.open {
+      display: flex;
+    }
+
+    .links a {
+      display: block;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .links a[aria-current='page'] {
+      border-bottom-color: var(--color-border);
+    }
   }
 </style>
