@@ -26,21 +26,21 @@ import PhotoSlot from '../components/PhotoSlot.astro';
 
   <div class="areas">
   <section>
-    <h2>Áreas de especialización</h2>
+    <h2>Áreas de especialización <small>(en orden alfabético)</small></h2>
     <ul>
-      <li>Lecturas antropológicas de Wittgenstein</li>
       <li>El giro social en filosofía analítica (epistemología, ciencias cognitivas y ontología)</li>
+      <li>Lecturas antropológicas de Wittgenstein</li>
+      <li>Teorías del castigo y antipunitivismo</li>
     </ul>
   </section>
 
   <section>
-    <h2>Áreas de competencia</h2>
+    <h2>Áreas de competencia <small>(en orden alfabético)</small></h2>
     <ul>
-      <li>Epistemología wittgensteiniana</li>
-      <li>Filosofía de la religión</li>
       <li>Cognición 4E y fenomenología corporizada</li>
+      <li>Epistemología wittgensteiniana</li>
       <li>Filosofía de la psiquiatría</li>
-      <li>Teorías del castigo y antipunitivismo</li>
+      <li>Filosofía de la religión</li>
     </ul>
   </section>
   </div>
@@ -51,6 +51,8 @@ import PhotoSlot from '../components/PhotoSlot.astro';
     color: var(--color-text-muted);
     font-style: italic;
     text-align: center;
+    font-size: 1.3rem;
+    margin-top: 0;
   }
 
   section {
@@ -70,6 +72,14 @@ import PhotoSlot from '../components/PhotoSlot.astro';
 
   .areas h2 {
     margin-top: 0;
+  }
+
+  .areas h2 small {
+    display: block;
+    font-size: 0.6em;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--color-text-muted);
   }
 
   @media (max-width: 640px) {

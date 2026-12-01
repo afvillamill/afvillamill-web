@@ -25,6 +25,9 @@ export const ui = {
     pronoun: 'él',
     profession: 'filósofo',
     menuLabel: 'Menú',
+    themeToDark: 'Cambiar a versión nocturna',
+    themeToLight: 'Cambiar a versión diurna',
+    alphabetical: 'en orden alfabético',
     photoPlaceholder: 'Espacio para imagen',
   },
   en: {
@@ -44,6 +47,9 @@ export const ui = {
     pronoun: 'he',
     profession: 'philosopher',
     menuLabel: 'Menu',
+    themeToDark: 'Switch to dark mode',
+    themeToLight: 'Switch to light mode',
+    alphabetical: 'in alphabetical order',
     photoPlaceholder: 'Image placeholder',
   },
 } as const;

@@ -12,6 +12,17 @@
   --max-width: 52rem;
 }
 
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #1c1612;
+  --color-surface: #28201a;
+  --color-text: #ece0d1;
+  --color-text-muted: #b8a38d;
+  --color-accent: #e3894a;
+  --color-accent-dark: #f2b07c;
+  --color-border: #4b3b2f;
+}
+
 * {
   box-sizing: border-box;
 }
