@@ -7,22 +7,51 @@ const locale = getLocaleFromPath(currentPath);
 const t = useTranslations(locale);
 const routeKey = getRouteKeyFromPath(currentPath);
 
-// "Sobre mí" lleva la imagen arriba y centrada; las demás pestañas alternan
+// La imagen va en su propia columna, al margen del texto.
+// «Sobre mí» la lleva a la izquierda; las demás pestañas alternan
 // izquierda / derecha según su orden en el menú.
 const order = Object.keys(routes) as RouteKey[];
 const index = routeKey ? order.indexOf(routeKey) : 0;
-const position = index === 0 ? 'center' : index % 2 === 1 ? 'left' : 'right';
+const position = index === 0 || index % 2 === 1 ? 'left' : 'right';
 ---
 
-<figure class={`photo-slot ${position}`} data-page={routeKey}>
-  <div class="placeholder" role="img" aria-label={t.photoPlaceholder}>
-    <span>{t.photoPlaceholder}</span>
+<div class={`with-photo photo-${position}`}>
+  <figure class="photo-slot" data-page={routeKey}>
+    <div class="placeholder" role="img" aria-label={t.photoPlaceholder}>
+      <span>{t.photoPlaceholder}</span>
+    </div>
+  </figure>
+  <div class="page-content">
+    <slot />
   </div>
-</figure>
+</div>
 
 <style>
+  .with-photo {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .photo-left {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+
+  .photo-right {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+  }
+
+  .photo-right .photo-slot {
+    order: 2;
+  }
+
   .photo-slot {
-    margin: 0 0 1.5rem;
+    margin: 0;
+    aspect-ratio: 3 / 4;
+  }
+
+  .page-content > :global(:first-child) {
+    margin-top: 0;
   }
 
   .placeholder {
@@ -40,36 +69,20 @@ const position = index === 0 ? 'center' : index % 2 === 1 ? 'left' : 'right';
     padding: 1rem;
   }
 
-  .center {
-    width: min(100%, 34rem);
-    aspect-ratio: 4 / 3;
-    margin-left: auto;
-    margin-right: auto;
-  }
+  @media (max-width: 760px) {
+    .photo-left,
+    .photo-right {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
 
-  .left,
-  .right {
-    width: 15rem;
-    aspect-ratio: 3 / 4;
-  }
+    .photo-right .photo-slot {
+      order: 0;
+    }
 
-  .left {
-    float: left;
-    margin-right: 1.75rem;
-  }
-
-  .right {
-    float: right;
-    margin-left: 1.75rem;
-  }
-
-  @media (max-width: 640px) {
-    .left,
-    .right {
-      float: none;
+    .photo-slot {
       width: min(100%, 18rem);
-      margin-left: auto;
-      margin-right: auto;
+      margin: 0 auto;
     }
   }
 </style>
