@@ -7,6 +7,15 @@ const locale = getLocaleFromPath(currentPath);
 const t = useTranslations(locale);
 const routeKey = getRouteKeyFromPath(currentPath);
 
+interface Props {
+  src?: string;
+  alt?: string;
+  // Punto de la foto que queda visible al recortarla al formato vertical.
+  focus?: string;
+}
+
+const { src, alt = '', focus = 'center' } = Astro.props;
+
 // La imagen va en su propia columna, al margen del texto.
 // «Sobre mí» la lleva a la izquierda; las demás pestañas alternan
 // izquierda / derecha según su orden en el menú.
@@ -17,9 +26,15 @@ const position = index === 0 || index % 2 === 1 ? 'left' : 'right';
 
 <div class={`with-photo photo-${position}`}>
   <figure class="photo-slot" data-page={routeKey}>
-    <div class="placeholder" role="img" aria-label={t.photoPlaceholder}>
-      <span>{t.photoPlaceholder}</span>
-    </div>
+    {
+      src ? (
+        <img src={src} alt={alt} style={`object-position: ${focus}`} />
+      ) : (
+        <div class="placeholder" role="img" aria-label={t.photoPlaceholder}>
+          <span>{t.photoPlaceholder}</span>
+        </div>
+      )
+    }
   </figure>
   <div class="page-content">
     <slot />
@@ -52,6 +67,14 @@ const position = index === 0 || index % 2 === 1 ? 'left' : 'right';
 
   .page-content > :global(:first-child) {
     margin-top: 0;
+  }
+
+  .photo-slot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
   }
 
   .placeholder {
