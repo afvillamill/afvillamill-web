@@ -70,3 +70,56 @@ ul.plain {
   padding: 0;
   margin: 0;
 }
+
+main section {
+  margin-top: 2.25rem;
+}
+
+main h2 {
+  margin-bottom: 0.5rem;
+}
+
+main h3 {
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.order-note {
+  margin-top: -0.25rem;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+ul.entries {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul.entries li {
+  border-left: 3px solid var(--color-border);
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+ul.entries li .when {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.callout {
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  background-color: var(--color-surface);
+  padding: 0.85rem 1.1rem;
+  margin: 1.5rem 0;
+}
+
+.callout strong {
+  color: var(--color-accent-dark);
+}
+
+a.url {
+  word-break: break-all;
+}
