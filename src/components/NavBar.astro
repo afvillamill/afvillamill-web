@@ -108,12 +108,10 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
   }
 
   syncThemeLabel();
+  document.addEventListener('themechange', syncThemeLabel);
   themeButton?.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch (e) {}
+    (window as any).siteTheme.set(next);
     syncThemeLabel();
   });
 </script>

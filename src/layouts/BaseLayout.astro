@@ -28,13 +28,65 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script is:inline>
+      // Modo diurno / nocturno automático según la hora local de quien visita:
+      // nocturno de 19:00 a 7:00, diurno de 7:00 a 19:00. Si la persona cambia el
+      // modo con el botón, su elección dura hasta el siguiente cambio de franja.
       (function () {
-        var saved = null;
-        try {
-          saved = localStorage.getItem('theme');
-        } catch (e) {}
-        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var DAY_START = 7;
+        var NIGHT_START = 19;
+        var root = document.documentElement;
+
+        function isNight(d) {
+          var h = d.getHours();
+          return h >= NIGHT_START || h < DAY_START;
+        }
+
+        function nextChange(d) {
+          var n = new Date(d.getTime());
+          n.setMinutes(0, 0, 0);
+          if (isNight(d)) {
+            if (d.getHours() >= NIGHT_START) n.setDate(n.getDate() + 1);
+            n.setHours(DAY_START);
+          } else {
+            n.setHours(NIGHT_START);
+          }
+          return n.getTime();
+        }
+
+        function manualChoice() {
+          try {
+            var saved = JSON.parse(localStorage.getItem('theme') || 'null');
+            if (saved && saved.until > Date.now()) return saved.theme;
+          } catch (e) {}
+          return null;
+        }
+
+        function apply() {
+          var theme = manualChoice() || (isNight(new Date()) ? 'dark' : 'light');
+          if (root.dataset.theme !== theme) {
+            root.dataset.theme = theme;
+            document.dispatchEvent(new Event('themechange'));
+          }
+        }
+
+        window.siteTheme = {
+          apply: apply,
+          set: function (theme) {
+            try {
+              localStorage.setItem(
+                'theme',
+                JSON.stringify({ theme: theme, until: nextChange(new Date()) }),
+              );
+            } catch (e) {}
+            apply();
+          },
+        };
+
+        apply();
+        setInterval(apply, 60000);
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) apply();
+        });
       })();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -55,5 +107,13 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      // Los enlaces del contenido se abren en una pestaña aparte.
+      document.querySelectorAll('main a[href], footer a[href]').forEach(function (a) {
+        if (/^(mailto|tel):/i.test(a.getAttribute('href'))) return;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      });
+    </script>
   </body>
 </html>
