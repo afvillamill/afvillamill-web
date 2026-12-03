@@ -1,15 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PhotoSlot from '../../components/PhotoSlot.astro';
 ---
 
 <BaseLayout title="About me">
-  <PhotoSlot
-    src="/images/sobre-mi.jpg"
-    alt="Andrés F. Villamil-Lozano smiles holding a microphone during a lecture"
-    focus="80% center"
-  >
-  <p class="subtitle">PhD in Philosophy of Science · UNAM</p>
+  <figure class="hero">
+    <img src="/images/sobre-mi.jpg" alt="Andrés F. Villamil-Lozano smiles holding a microphone during a lecture" />
+  </figure>
+  <h1 class="page-title">About me</h1>
 
   <p class="callout">
     <strong>Upcoming event:</strong> lecture “Libres ¿para qué?: Decidir, amar y permanecer en
@@ -40,7 +37,7 @@ import PhotoSlot from '../../components/PhotoSlot.astro';
   <section>
     <h2>Areas of specialization <small>(in alphabetical order)</small></h2>
     <ul>
-      <li>Anthropological readings of Wittgenstein</li>
+      <li>Anthropological readings of L. Wittgenstein</li>
       <li>The social turn in analytic philosophy (epistemology, cognitive science, and ontology)</li>
       <li>Theories of punishment and anti-punitivism</li>
     </ul>
@@ -49,10 +46,10 @@ import PhotoSlot from '../../components/PhotoSlot.astro';
   <section>
     <h2>Areas of competence <small>(in alphabetical order)</small></h2>
     <ul>
-      <li>4E cognition and embodied phenomenology</li>
+      <li>5E cognition and embodied phenomenology</li>
+      <li>Hinge epistemologies</li>
       <li>Philosophy of psychiatry</li>
       <li>Philosophy of religion</li>
-      <li>Wittgensteinian epistemology</li>
     </ul>
   </section>
   </div>
@@ -61,7 +58,7 @@ import PhotoSlot from '../../components/PhotoSlot.astro';
     <h2>Keywords</h2>
     <p>
       L. Wittgenstein · hinge epistemologies · implicit bias · epistemic injustice · theories of
-      punishment · philosophy of religion · phenomenology · 4E cognition · philosophy of psychiatry
+      punishment · philosophy of religion · phenomenology · 5E cognition · philosophy of psychiatry
     </p>
   </section>
 
@@ -74,16 +71,25 @@ import PhotoSlot from '../../components/PhotoSlot.astro';
       </li>
     </ul>
   </section>
-  </PhotoSlot>
 </BaseLayout>
 
 <style>
-  .subtitle {
-    color: var(--color-text-muted);
-    font-style: italic;
+  .hero {
+    width: min(100%, 46rem);
+    margin: 0 auto;
+  }
+
+  .hero img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+
+  .page-title {
     text-align: center;
-    font-size: 1.3rem;
-    margin-top: 0;
+    margin: 1.25rem 0 0;
   }
 
   section {

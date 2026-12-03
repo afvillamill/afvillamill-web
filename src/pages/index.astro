@@ -1,15 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PhotoSlot from '../components/PhotoSlot.astro';
 ---
 
 <BaseLayout title="Sobre mí">
-  <PhotoSlot
-    src="/images/sobre-mi.jpg"
-    alt="Andrés F. Villamil-Lozano sonríe con un micrófono en la mano durante una conferencia"
-    focus="80% center"
-  >
-  <p class="subtitle">Doctor en Filosofía de la Ciencia · UNAM</p>
+  <figure class="hero">
+    <img src="/images/sobre-mi.jpg" alt="Andrés F. Villamil-Lozano sonríe con un micrófono en la mano durante una conferencia" />
+  </figure>
+  <h1 class="page-title">Sobre mí</h1>
 
   <p class="callout">
     <strong>Próximo evento:</strong> conferencia «Libres ¿para qué?: Decidir, amar y permanecer en
@@ -39,7 +36,7 @@ import PhotoSlot from '../components/PhotoSlot.astro';
     <h2>Áreas de especialización <small>(en orden alfabético)</small></h2>
     <ul>
       <li>El giro social en filosofía analítica (epistemología, ciencias cognitivas y ontología)</li>
-      <li>Lecturas antropológicas de Wittgenstein</li>
+      <li>Lecturas antropológicas de L. Wittgenstein</li>
       <li>Teorías del castigo y antipunitivismo</li>
     </ul>
   </section>
@@ -47,8 +44,8 @@ import PhotoSlot from '../components/PhotoSlot.astro';
   <section>
     <h2>Áreas de competencia <small>(en orden alfabético)</small></h2>
     <ul>
-      <li>Cognición 4E y fenomenología corporizada</li>
-      <li>Epistemología wittgensteiniana</li>
+      <li>Cognición 5E y fenomenología corporizada</li>
+      <li>Epistemologías wittgensteinianas</li>
       <li>Filosofía de la psiquiatría</li>
       <li>Filosofía de la religión</li>
     </ul>
@@ -58,8 +55,8 @@ import PhotoSlot from '../components/PhotoSlot.astro';
   <section>
     <h2>Palabras clave</h2>
     <p>
-      L. Wittgenstein · epistemologías de las bisagras · prejuicios implícitos · injusticia
-      epistémica · teorías del castigo · filosofía de la religión · fenomenología · cognición 4E ·
+      L. Wittgenstein · epistemologías wittgensteinianas · prejuicios implícitos · injusticia
+      epistémica · teorías del castigo · filosofía de la religión · fenomenología · cognición 5E ·
       filosofía de la psiquiatría
     </p>
   </section>
@@ -73,16 +70,25 @@ import PhotoSlot from '../components/PhotoSlot.astro';
       </li>
     </ul>
   </section>
-  </PhotoSlot>
 </BaseLayout>
 
 <style>
-  .subtitle {
-    color: var(--color-text-muted);
-    font-style: italic;
+  .hero {
+    width: min(100%, 46rem);
+    margin: 0 auto;
+  }
+
+  .hero img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+
+  .page-title {
     text-align: center;
-    font-size: 1.3rem;
-    margin-top: 0;
+    margin: 1.25rem 0 0;
   }
 
   section {

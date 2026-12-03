@@ -5,8 +5,11 @@ import PublicationList from '../../../components/PublicationList.astro';
 ---
 
 <BaseLayout title="Publications">
-  <h1>Publications</h1>
-  <PhotoSlot>
+  <PhotoSlot
+    title="Publications"
+    src="/images/publicaciones.jpg"
+    alt="A door with prints and clippings in an exhibition hall with a red floor"
+  >
   <p class="order-note">From most recent to oldest</p>
   <PublicationList
     labels={{ articles: 'Journal articles', chapters: 'Book chapters', reviews: 'Reviews' }}

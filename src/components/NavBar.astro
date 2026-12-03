@@ -43,7 +43,7 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
       </button>
       <a class="brand" href={routes.home[locale]}>
         <span class="name">Andrés F. <span class="nowrap">Villamil-Lozano <span class="meta">({t.pronoun})</span></span></span>{" "}
-        <span class="meta profession">· {t.profession}</span>
+        <span class="meta profession"><span class="dot">· </span>{t.profession}</span>
       </a>
       <div class="controls">
         <div class="lang-switch" aria-label={t.languageLabel}>
@@ -144,7 +144,7 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
     min-width: 0;
     text-decoration: none;
     color: var(--color-accent-dark);
-    font-size: min(1.8rem, 3.1vw);
+    font-size: min(1.8rem, 2.9vw);
     line-height: 1.25;
     white-space: nowrap;
   }
@@ -260,6 +260,16 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
       flex-basis: 100%;
       font-size: 1.2rem;
       white-space: normal;
+      text-align: center;
+    }
+
+    /* En móvil: nombre y pronombre centrados, «Filósofo» debajo y sin punto. */
+    .profession {
+      display: block;
+    }
+
+    .dot {
+      display: none;
     }
 
     .menu-toggle {

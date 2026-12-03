@@ -8,20 +8,21 @@ const t = useTranslations(locale);
 const routeKey = getRouteKeyFromPath(currentPath);
 
 interface Props {
+  // Título de la pestaña: va en la columna del texto, nunca sobre la imagen.
+  title: string;
   src?: string;
   alt?: string;
   // Punto de la foto que queda visible al recortarla al formato vertical.
   focus?: string;
 }
 
-const { src, alt = '', focus = 'center' } = Astro.props;
+const { title, src, alt = '', focus = 'center' } = Astro.props;
 
-// La imagen va en su propia columna, al margen del texto.
-// «Sobre mí» la lleva a la izquierda; las demás pestañas alternan
-// izquierda / derecha según su orden en el menú.
+// La imagen va en su propia columna, al margen del texto, y alterna
+// izquierda / derecha según el orden de la pestaña en el menú.
 const order = Object.keys(routes) as RouteKey[];
-const index = routeKey ? order.indexOf(routeKey) : 0;
-const position = index === 0 || index % 2 === 1 ? 'left' : 'right';
+const index = routeKey ? order.indexOf(routeKey) : 1;
+const position = index % 2 === 1 ? 'left' : 'right';
 ---
 
 <div class={`with-photo photo-${position}`}>
@@ -37,6 +38,7 @@ const position = index === 0 || index % 2 === 1 ? 'left' : 'right';
     }
   </figure>
   <div class="page-content">
+    <h1>{title}</h1>
     <slot />
   </div>
 </div>
@@ -65,7 +67,7 @@ const position = index === 0 || index % 2 === 1 ? 'left' : 'right';
     aspect-ratio: 3 / 4;
   }
 
-  .page-content > :global(:first-child) {
+  .page-content > h1 {
     margin-top: 0;
   }
 
