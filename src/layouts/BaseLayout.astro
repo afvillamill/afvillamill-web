@@ -115,5 +115,36 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
         a.rel = 'noopener noreferrer';
       });
     </script>
+    <dialog class="lightbox" aria-label={t.imageViewer}>
+      <img alt="" />
+      <button type="button" class="lightbox-close" aria-label={t.close}>×</button>
+    </dialog>
+    <script is:inline>
+      // Al hacer clic en una imagen, se abre ampliada; se cierra con clic o Escape.
+      (function () {
+        var box = document.querySelector('.lightbox');
+        if (!box || !box.showModal) return;
+        var big = box.querySelector('img');
+        document.querySelectorAll('main img').forEach(function (img) {
+          img.classList.add('zoomable');
+          img.tabIndex = 0;
+          function open() {
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt;
+            box.showModal();
+          }
+          img.addEventListener('click', open);
+          img.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              open();
+            }
+          });
+        });
+        box.addEventListener('click', function () {
+          box.close();
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -30,6 +30,8 @@ export const ui = {
     themeToLight: 'Cambiar a versión diurna',
     alphabetical: 'en orden alfabético',
     photoPlaceholder: 'Espacio para imagen',
+    imageViewer: 'Imagen ampliada',
+    close: 'Cerrar',
   },
   en: {
     nav: {
@@ -53,6 +55,8 @@ export const ui = {
     themeToLight: 'Switch to light mode',
     alphabetical: 'in alphabetical order',
     photoPlaceholder: 'Image placeholder',
+    imageViewer: 'Enlarged image',
+    close: 'Close',
   },
 } as const;
 
