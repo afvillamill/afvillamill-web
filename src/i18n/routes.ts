@@ -4,8 +4,8 @@ export const routes = {
   publications: { es: '/publicaciones/', en: '/en/publications/' },
   talks: { es: '/ponencias/', en: '/en/talks/' },
   teaching: { es: '/docencia/', en: '/en/teaching/' },
-  activities: { es: '/actividades/', en: '/en/activities/' },
   outreach: { es: '/divulgacion/', en: '/en/outreach/' },
+  activities: { es: '/actividades/', en: '/en/activities/' },
   cv: { es: '/cv/', en: '/en/cv/' },
   contact: { es: '/contacto/', en: '/en/contact/' },
 } as const;
