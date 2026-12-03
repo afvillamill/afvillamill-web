@@ -2,6 +2,7 @@ export const routes = {
   home: { es: '/', en: '/en/' },
   research: { es: '/investigacion/', en: '/en/research/' },
   publications: { es: '/publicaciones/', en: '/en/publications/' },
+  talks: { es: '/ponencias/', en: '/en/talks/' },
   teaching: { es: '/docencia/', en: '/en/teaching/' },
   activities: { es: '/actividades/', en: '/en/activities/' },
   outreach: { es: '/divulgacion/', en: '/en/outreach/' },
