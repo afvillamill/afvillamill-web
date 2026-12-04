@@ -8,11 +8,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </figure>
   <h1 class="page-title">Sobre mí</h1>
 
-  <p class="callout">
+  <p class="callout" id="next-event">
     <strong>Próximo evento:</strong> conferencia «Libres ¿para qué?: Decidir, amar y permanecer en
     tiempos de opciones infinitas», en el II Simposio de Filosofía del Instituto de Filosofía Don
     Adalberto Almeida y Merino, del 2 al 4 de diciembre de 2026.
   </p>
+  <script is:inline>
+    // El aviso se oculta solo a partir del 5 de diciembre de 2026 (hora de Ciudad de México).
+    if (Date.now() >= Date.parse('2026-12-05T00:00:00-06:00')) {
+      document.getElementById('next-event').remove();
+    }
+  </script>
 
   <section>
     <p>
@@ -27,7 +33,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
     <p>
       Cuento con un pregrado en Filosofía (2009–2013) de la
-      <a href="https://unal.edu.co/">Universidad Nacional de Colombia</a> (UNAL), y dos maestrías en
+      <a href="https://unal.edu.co/">Universidad Nacional de Colombia</a> (UNAL) y con dos maestrías en
       Filosofía (una de la UNAL, otra de la UNAM). De 2020 a 2026 fui becario del
       <a href="https://www.filosoficas.unam.mx/sitio/estudiantes-asociados">Programa de Estudiantes
       Asociados</a> del <a href="https://www.filosoficas.unam.mx/">Instituto de Investigaciones

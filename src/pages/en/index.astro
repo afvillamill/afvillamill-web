@@ -8,12 +8,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   </figure>
   <h1 class="page-title">About me</h1>
 
-  <p class="callout">
+  <p class="callout" id="next-event">
     <strong>Upcoming event:</strong> lecture “Libres ¿para qué?: Decidir, amar y permanecer en
     tiempos de opciones infinitas” (Free for what? Deciding, loving and staying in times of
     infinite options), at the 2nd Philosophy Symposium of the Instituto de Filosofía Don
     Adalberto Almeida y Merino, December 2–4, 2026.
   </p>
+  <script is:inline>
+    // El aviso se oculta solo a partir del 5 de diciembre de 2026 (hora de Ciudad de México).
+    if (Date.now() >= Date.parse('2026-12-05T00:00:00-06:00')) {
+      document.getElementById('next-event').remove();
+    }
+  </script>
 
   <section>
     <p>
