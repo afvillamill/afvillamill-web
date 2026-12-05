@@ -28,55 +28,80 @@ const position = index % 2 === 1 ? 'left' : 'right';
 ---
 
 <div class={`with-photo photo-${position}`}>
-  <div class={`photo-column${more.length ? ' multiple' : ''}`} data-page={routeKey}>
-    <figure class="photo-slot">
-      {
-        src ? (
-          <img src={src} alt={alt} style={`object-position: ${focus}`} />
-        ) : (
-          <div class="placeholder" role="img" aria-label={t.photoPlaceholder}>
-            <span>{t.photoPlaceholder}</span>
-          </div>
-        )
-      }
-    </figure>
+  <figure class="photo-slot photo-main" data-page={routeKey}>
     {
-      more.map((photo) => (
-        <figure class="photo-slot">
-          <img src={photo.src} alt={photo.alt} style={`object-position: ${photo.focus ?? 'center'}`} />
-        </figure>
-      ))
+      src ? (
+        <img src={src} alt={alt} style={`object-position: ${focus}`} />
+      ) : (
+        <div class="placeholder" role="img" aria-label={t.photoPlaceholder}>
+          <span>{t.photoPlaceholder}</span>
+        </div>
+      )
     }
-  </div>
+  </figure>
   <div class="page-content">
     <h1>{title}</h1>
     <slot />
   </div>
+  {
+    more.length > 0 && (
+      <div class="photo-more">
+        {more.map((photo) => (
+          <figure class="photo-slot">
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              style={`object-position: ${photo.focus ?? 'center'}`}
+            />
+          </figure>
+        ))}
+      </div>
+    )
+  }
 </div>
 
 <style>
+  /*
+    La primera foto va arriba en su columna, al margen del texto; las fotos
+    adicionales van al final de esa misma columna. En móvil, la primera foto
+    va antes del texto y las demás después.
+  */
   .with-photo {
     display: grid;
-    gap: 3rem;
-    align-items: start;
+    column-gap: 3rem;
+    grid-template-rows: auto 1fr;
   }
 
   .photo-left {
     grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-areas:
+      'photo content'
+      'more content';
   }
 
   .photo-right {
     grid-template-columns: minmax(0, 1fr) 17rem;
+    grid-template-areas:
+      'content photo'
+      'content more';
   }
 
-  .photo-right .photo-column {
-    order: 2;
+  .photo-main {
+    grid-area: photo;
+    align-self: start;
   }
 
-  .photo-column {
+  .page-content {
+    grid-area: content;
+  }
+
+  .photo-more {
+    grid-area: more;
+    align-self: end;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    padding-top: 2rem;
   }
 
   .photo-slot {
@@ -114,25 +139,19 @@ const position = index % 2 === 1 ? 'left' : 'right';
   @media (max-width: 760px) {
     .photo-left,
     .photo-right {
-      grid-template-columns: minmax(0, 1fr);
+      display: flex;
+      flex-direction: column;
       gap: 1.5rem;
     }
 
-    .photo-right .photo-column {
-      order: 0;
-    }
-
-    .photo-column {
+    .photo-main,
+    .photo-more {
       width: min(100%, 18rem);
       margin: 0 auto;
     }
 
-    /* En móvil, varias fotos van una al lado de la otra. */
-    .photo-column.multiple {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      width: min(100%, 26rem);
+    .photo-more {
+      padding-top: 0.5rem;
     }
   }
 </style>
