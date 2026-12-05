@@ -10,6 +10,8 @@ const routeKey = getRouteKeyFromPath(currentPath);
 interface Props {
   // Título de la pestaña: va en la columna del texto, nunca sobre la imagen.
   title: string;
+  // Aclaración breve que va pegada al título, p. ej. el orden de una lista.
+  note?: string;
   src?: string;
   alt?: string;
   // Punto de la foto que queda visible al recortarla al formato vertical.
@@ -18,7 +20,7 @@ interface Props {
   more?: { src: string; alt: string; focus?: string }[];
 }
 
-const { title, src, alt = '', focus = 'center', more = [] } = Astro.props;
+const { title, note, src, alt = '', focus = 'center', more = [] } = Astro.props;
 
 // La imagen va en su propia columna, al margen del texto, y alterna
 // izquierda / derecha según el orden de la pestaña en el menú.
@@ -40,7 +42,10 @@ const position = index % 2 === 1 ? 'left' : 'right';
     }
   </figure>
   <div class="page-content">
-    <h1>{title}</h1>
+    <h1>
+      {title}
+      {note && <small>{note}</small>}
+    </h1>
     <slot />
   </div>
   {

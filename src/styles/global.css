@@ -96,6 +96,21 @@ main h3 {
   margin: 1.5rem 0 0.5rem;
 }
 
+/* Aclaraciones pegadas a un título, como «(del más reciente al más antiguo)». */
+main h1 small,
+main h2 small {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+main h1 small {
+  font-size: 0.45em;
+  margin-top: 0.25rem;
+}
+
 .order-note {
   margin-top: -0.25rem;
   color: var(--color-text-muted);
