@@ -14,9 +14,11 @@ interface Props {
   alt?: string;
   // Punto de la foto que queda visible al recortarla al formato vertical.
   focus?: string;
+  // Fotos adicionales, que van debajo de la primera en la misma columna.
+  more?: { src: string; alt: string; focus?: string }[];
 }
 
-const { title, src, alt = '', focus = 'center' } = Astro.props;
+const { title, src, alt = '', focus = 'center', more = [] } = Astro.props;
 
 // La imagen va en su propia columna, al margen del texto, y alterna
 // izquierda / derecha según el orden de la pestaña en el menú.
@@ -26,17 +28,26 @@ const position = index % 2 === 1 ? 'left' : 'right';
 ---
 
 <div class={`with-photo photo-${position}`}>
-  <figure class="photo-slot" data-page={routeKey}>
+  <div class={`photo-column${more.length ? ' multiple' : ''}`} data-page={routeKey}>
+    <figure class="photo-slot">
+      {
+        src ? (
+          <img src={src} alt={alt} style={`object-position: ${focus}`} />
+        ) : (
+          <div class="placeholder" role="img" aria-label={t.photoPlaceholder}>
+            <span>{t.photoPlaceholder}</span>
+          </div>
+        )
+      }
+    </figure>
     {
-      src ? (
-        <img src={src} alt={alt} style={`object-position: ${focus}`} />
-      ) : (
-        <div class="placeholder" role="img" aria-label={t.photoPlaceholder}>
-          <span>{t.photoPlaceholder}</span>
-        </div>
-      )
+      more.map((photo) => (
+        <figure class="photo-slot">
+          <img src={photo.src} alt={photo.alt} style={`object-position: ${photo.focus ?? 'center'}`} />
+        </figure>
+      ))
     }
-  </figure>
+  </div>
   <div class="page-content">
     <h1>{title}</h1>
     <slot />
@@ -58,8 +69,14 @@ const position = index % 2 === 1 ? 'left' : 'right';
     grid-template-columns: minmax(0, 1fr) 17rem;
   }
 
-  .photo-right .photo-slot {
+  .photo-right .photo-column {
     order: 2;
+  }
+
+  .photo-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
   .photo-slot {
@@ -101,13 +118,21 @@ const position = index % 2 === 1 ? 'left' : 'right';
       gap: 1.5rem;
     }
 
-    .photo-right .photo-slot {
+    .photo-right .photo-column {
       order: 0;
     }
 
-    .photo-slot {
+    .photo-column {
       width: min(100%, 18rem);
       margin: 0 auto;
+    }
+
+    /* En móvil, varias fotos van una al lado de la otra. */
+    .photo-column.multiple {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      width: min(100%, 26rem);
     }
   }
 </style>
