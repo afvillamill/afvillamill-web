@@ -1,7 +1,7 @@
 ---
 // Las referencias son iguales en español y en inglés; solo cambian los títulos de sección.
 interface Props {
-  labels: { articles: string; chapters: string; reviews: string };
+  labels: { articles: string; chapters: string; reviews: string; fullText: string };
 }
 
 const { labels } = Astro.props;
@@ -28,20 +28,24 @@ const { labels } = Astro.props;
       Villamil Lozano, A. F. (2022). ¡A las experiencias psiquiátricas mismas! Eugen Fink, Maxine
       Sheets-Johnstone y la fenomenología constructiva como exploración de las psicopatologías.
       <em>Anuario Colombiano de Fenomenología</em>, XIII, 173–198.
+      <a class="full-text" href="https://anuariocolombianodefenomenologia.com/index.php/AnuarioColombianodeFenomenologia/issue/view/19">{labels.fullText}</a>
     </li>
     <li>
       Villamil Lozano, A. F. (2021). Sesgos implícitos desde los aliefs de Gendler y el lecho del río
       de Wittgenstein. <em>Saga</em>, 39, 28–35.
+      <a class="full-text" href="https://revistas.unal.edu.co/index.php/saga/article/view/105007">{labels.fullText}</a>
     </li>
     <li>
       Villamil Lozano, A. F. (2018). La afectividad a la base del juicio predicativo. La
       modalización experiencial a la luz de la cognición corporal. <em>Anuario Colombiano de
       Fenomenología</em>, X, 169–186.
+      <a class="full-text" href="https://anuariocolombianodefenomenologia.com/index.php/AnuarioColombianodeFenomenologia/issue/view/16">{labels.fullText}</a>
     </li>
     <li>
       Villamil Lozano, A. F. (2017). Experiencia y cuerpo animado en el espectro autista. Evaluando
       los alcances y límites del DSM-5. <em>Ideas y Valores</em>, LXVI(Sup. 3), 135–156.
-      <a class="url" href="https://doi.org/10.15446/ideasvalores.v66n3Supl.65637">https://doi.org/10.15446/ideasvalores.v66n3Supl.65637</a>
+      <a class="url" href="https://doi.org/10.15446/ideasyvalores.v66n3Supl.65637">https://doi.org/10.15446/ideasyvalores.v66n3Supl.65637</a>
+      <a class="full-text" href="https://revistas.unal.edu.co/index.php/idval/article/view/65637">{labels.fullText}</a>
     </li>
     <li>
       Garavito Gómez, M. C. &amp; Villamil Lozano, A. F. (2017). Vida, cognición y sociedad: La
@@ -60,6 +64,7 @@ const { labels } = Astro.props;
       Understanding of Organisms and Societies (with M. C. Garavito Gómez). In M. Masaeli, G. Bula
       &amp; S. Harrington (Eds.), <em>Latin American Perspectives and Global Development</em>
       (pp. 252–269). Cambridge Scholars Publishing, 2018.
+      <a class="full-text" href="https://www.cambridgescholars.com/product/978-1-5275-1387-7/">{labels.fullText}</a>
     </li>
   </ul>
 </section>
@@ -71,6 +76,17 @@ const { labels } = Astro.props;
       Villamil Lozano, A. F. (2011). Reseña · Review of Baquedano Jer, S. (2009). «Los éxtasis
       metafísicos en el pensamiento de Schopenhauer y De Quincey». <em>Discusiones Filosóficas</em>,
       10(15), 97–111. <em>Ideas y Valores</em>, LX(146), 211–213.
+      <a class="full-text" href="https://revistas.unal.edu.co/index.php/idval/article/view/36763">{labels.fullText}</a>
     </li>
   </ul>
 </section>
+
+<style>
+  .full-text {
+    white-space: nowrap;
+  }
+
+  .full-text::before {
+    content: '→ ';
+  }
+</style>
