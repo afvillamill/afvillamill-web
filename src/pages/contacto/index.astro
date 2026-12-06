@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PhotoSlot from '../../components/PhotoSlot.astro';
+import Profiles from '../../components/Profiles.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
 ---
 
 <BaseLayout title="Contacto">
@@ -12,11 +14,17 @@ import PhotoSlot from '../../components/PhotoSlot.astro';
   <ul class="entries">
     <li>Correo: <a href="mailto:afvillamill@gmail.com">afvillamill@gmail.com</a></li>
     <li>Afiliación: Investigador independiente</li>
-    <li>
-      ORCID:
-      <a class="url" href="https://orcid.org/0000-0002-6304-5033">https://orcid.org/0000-0002-6304-5033</a>
-    </li>
     <li>Scopus ID: 57197876571</li>
   </ul>
+
+  <section>
+    <h2>Redes sociales <small>(en orden alfabético)</small></h2>
+    <SocialLinks />
+  </section>
+
+  <section>
+    <h2>Perfiles <small>(en orden alfabético)</small></h2>
+    <Profiles />
+  </section>
   </PhotoSlot>
 </BaseLayout>

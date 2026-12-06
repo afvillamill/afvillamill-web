@@ -1,0 +1,22 @@
+---
+// Perfiles académicos, en orden alfabético. Se usa en «Sobre mí» y en «Contacto».
+const profiles = [
+  { name: 'Academia', href: 'https://independent.academia.edu/AndresFelipeVillamilLozano' },
+  { name: 'Dialnet', href: 'https://dialnet.unirioja.es/metricas/investigadores/4358200/masindicadores' },
+  { name: 'Google Scholar', href: 'https://scholar.google.com/citations?user=809pszwAAAAJ' },
+  { name: 'ORCID', href: 'https://orcid.org/0000-0002-6304-5033', detail: '0000-0002-6304-5033' },
+  { name: 'PhilPeople & PhilPapers', href: 'https://philpeople.org/profiles/andres-felipe-villamil-lozano' },
+  { name: 'ResearchGate', href: 'https://www.researchgate.net/profile/Andres-Felipe-Villamil-Lozano' },
+];
+---
+
+<ul class="entries">
+  {
+    profiles.map((profile) => (
+      <li>
+        <a href={profile.href}>{profile.name}</a>
+        {profile.detail && <span class="when">({profile.detail})</span>}
+      </li>
+    ))
+  }
+</ul>

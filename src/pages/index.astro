@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Profiles from '../components/Profiles.astro';
 ---
 
 <BaseLayout title="Sobre mí">
@@ -74,13 +75,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <section>
-    <h2>Perfiles</h2>
-    <ul>
-      <li>
-        ORCID:
-        <a class="url" href="https://orcid.org/0000-0002-6304-5033">orcid.org/0000-0002-6304-5033</a>
-      </li>
-    </ul>
+    <h2>Perfiles <small>(en orden alfabético)</small></h2>
+    <Profiles />
   </section>
 </BaseLayout>
 
