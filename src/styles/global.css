@@ -66,8 +66,14 @@ main {
   font-size: 1.0625rem;
 }
 
-/* Párrafos justificados; del segundo en adelante, sangría de primera línea. */
-main p {
+/*
+  Todo el texto de las pestañas va justificado (párrafos y listas); del
+  segundo párrafo en adelante, sangría de primera línea.
+*/
+main p,
+main li,
+main dd,
+main blockquote {
   text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
