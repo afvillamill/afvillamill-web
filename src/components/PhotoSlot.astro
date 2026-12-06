@@ -121,6 +121,9 @@ const position = index % 2 === 1 ? 'left' : 'right';
   .photo-slot {
     margin: 0;
     aspect-ratio: 3 / 4;
+    /* Que una foto muy alargada no estire el marco más allá del 3:4. */
+    min-height: 0;
+    overflow: hidden;
   }
 
   .page-content > h1 {
