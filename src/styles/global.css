@@ -157,6 +157,17 @@ ul.entries li .when {
   white-space: nowrap;
 }
 
+/*
+  En móvil, la fecha puede partirse (p. ej., «Marzo de» arriba y «2026.» abajo):
+  si no, un título corto queda solo en su renglón y, al justificarlo, se abren
+  espacios enormes entre sus palabras.
+*/
+@media (max-width: 760px) {
+  ul.entries li .when {
+    white-space: normal;
+  }
+}
+
 .callout {
   border: 1px solid var(--color-border);
   border-left: 4px solid var(--color-accent);

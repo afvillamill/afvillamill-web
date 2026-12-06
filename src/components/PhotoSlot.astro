@@ -19,7 +19,9 @@ interface Props {
   // Fotos horizontales (p. ej. de grupo): se muestran completas, sin recorte.
   wide?: boolean;
   // Fotos adicionales, que van debajo de la primera en la misma columna.
-  more?: { src: string; alt: string; focus?: string; wide?: boolean }[];
+  // En las horizontales, «ratio» es su proporción (ancho / alto): en móvil se
+  // usa para ponerlas lado a lado con las demás, a la misma altura y sin recorte.
+  more?: { src: string; alt: string; focus?: string; wide?: boolean; ratio?: number }[];
 }
 
 const { title, note, src, alt = '', focus = 'center', wide = false, more = [] } = Astro.props;
@@ -54,7 +56,10 @@ const position = index % 2 === 1 ? 'left' : 'right';
     more.length > 0 && (
       <div class="photo-more">
         {more.map((photo) => (
-          <figure class:list={['photo-slot', { 'photo-wide': photo.wide }]}>
+          <figure
+            class:list={['photo-slot', { 'photo-wide': photo.wide }]}
+            style={`--ratio: ${photo.wide && photo.ratio ? photo.ratio : 3 / 4}`}
+          >
             <img
               src={photo.src}
               alt={photo.alt}
@@ -188,23 +193,32 @@ const position = index % 2 === 1 ? 'left' : 'right';
       display: none;
     }
 
-    /* Si hay fotos horizontales, van una debajo de la otra a todo lo ancho. */
-    .photo-more:has(.photo-wide) {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .photo-main.photo-wide,
-    .photo-more .photo-wide {
+    .photo-main.photo-wide {
       width: 100%;
       max-width: 28rem;
-      flex: none;
     }
 
+    /*
+      Lado a lado y a la misma altura: cada foto ocupa un ancho proporcional a su
+      formato (las verticales, 3:4; las horizontales, completas, sin recorte).
+    */
     .photo-more .photo-slot {
-      flex: 1 1 0;
+      flex: var(--ratio) 1 0;
       min-width: 0;
+      aspect-ratio: var(--ratio);
+    }
+
+    .photo-more .photo-wide img {
+      height: 100%;
+    }
+
+    /* Una sola foto vertical al final no crece más que la primera. */
+    .photo-more .photo-slot:only-child:not(.photo-wide) {
       max-width: 18rem;
+    }
+
+    .photo-more .photo-wide:only-child {
+      max-width: 28rem;
     }
   }
 </style>
