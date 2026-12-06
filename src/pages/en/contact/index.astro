@@ -35,12 +35,33 @@ import SocialLinks from '../../../components/SocialLinks.astro';
 </BaseLayout>
 
 <style>
-  /* Datos de contacto, redes sociales y perfiles en tres columnas, como las áreas en «Sobre mí». */
+  /*
+    Cada columna ocupa lo que mide su contenido y el espacio sobrante se reparte por
+    igual entre las columnas y la foto: la cuarta columna, vacía, cae justo en el
+    borde de la foto (de ahí el margen negativo, igual al espacio que deja la foto).
+  */
   .areas {
     display: grid;
-    grid-template-columns: 1.25fr 0.75fr 1fr;
-    gap: 2rem;
+    grid-template-columns: repeat(3, auto) 0;
+    justify-content: space-between;
+    column-gap: 1.5rem;
+    row-gap: 2rem;
     margin-top: 2.5rem;
+    margin-right: -3rem;
+  }
+
+  .areas::after {
+    content: '';
+  }
+
+  /* En ORCID, el número va en su propia línea, alineado con el nombre. */
+  .areas :global(.profiles li) {
+    display: block;
+  }
+
+  .areas :global(.profiles .when) {
+    display: block;
+    padding-left: 2rem;
   }
 
   .areas section {
@@ -69,6 +90,11 @@ import SocialLinks from '../../../components/SocialLinks.astro';
   @media (max-width: 960px) {
     .areas {
       grid-template-columns: 1fr;
+      margin-right: 0;
+    }
+
+    .areas::after {
+      content: none;
     }
   }
 </style>
