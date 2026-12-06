@@ -7,6 +7,19 @@ import PublicationList from '../../../components/PublicationList.astro';
 <BaseLayout title="Publications">
   <PhotoSlot
     title="Publications"
+    src="/images/publicaciones.jpg"
+    alt="Andrés presenting in front of a slide on religious beliefs"
+    focus="28% center"
+    more={[
+      {
+        src: '/images/publicaciones-1.jpg',
+        alt: 'Aerial view of Mexico City from an airplane window',
+      },
+      {
+        src: '/images/publicaciones-2.jpg',
+        alt: 'Andrés reading his paper at a lectern in front of a projection',
+      },
+    ]}
     note="(from most recent to oldest)"
   >
   <PublicationList

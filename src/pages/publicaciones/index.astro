@@ -7,6 +7,19 @@ import PublicationList from '../../components/PublicationList.astro';
 <BaseLayout title="Publicaciones">
   <PhotoSlot
     title="Publicaciones"
+    src="/images/publicaciones.jpg"
+    alt="Andrés presenta frente a una diapositiva sobre creencias religiosas"
+    focus="28% center"
+    more={[
+      {
+        src: '/images/publicaciones-1.jpg',
+        alt: 'Vista aérea de la Ciudad de México desde la ventana de un avión',
+      },
+      {
+        src: '/images/publicaciones-2.jpg',
+        alt: 'Andrés lee su ponencia en un atril frente a una proyección',
+      },
+    ]}
     note="(de la más reciente a la más antigua)"
   >
   <PublicationList
