@@ -11,31 +11,34 @@ import SocialLinks from '../../components/SocialLinks.astro';
     src="/images/contacto.jpg"
     alt="Retrato de Andrés F. Villamil-Lozano sonriendo frente a una pared de ladrillo"
   >
-  <ul class="entries">
-    <li>Correo: <a href="mailto:afvillamill@gmail.com">afvillamill@gmail.com</a></li>
-    <li>Afiliación: Investigador independiente</li>
-    <li>Scopus ID: 57197876571</li>
-  </ul>
-
   <div class="areas">
   <section>
-    <h2>Redes sociales <small>(en orden alfabético)</small></h2>
-    <SocialLinks />
+    <h2>Datos de contacto</h2>
+    <ul class="entries">
+      <li>Correo: <a href="mailto:afvillamill@gmail.com">afvillamill@gmail.com</a></li>
+      <li>Afiliación: Investigador independiente</li>
+      <li>Scopus ID: 57197876571</li>
+    </ul>
   </section>
 
   <section>
     <h2>Perfiles <small>(en orden alfabético)</small></h2>
     <Profiles />
   </section>
+
+  <section>
+    <h2>Redes sociales <small>(en orden alfabético)</small></h2>
+    <SocialLinks />
+  </section>
   </div>
   </PhotoSlot>
 </BaseLayout>
 
 <style>
-  /* Redes sociales y perfiles en dos columnas, como las áreas en «Sobre mí». */
+  /* Datos de contacto, perfiles y redes sociales en tres columnas, como las áreas en «Sobre mí». */
   .areas {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.25fr 1fr 0.75fr;
     gap: 2rem;
     margin-top: 2.5rem;
   }
@@ -48,6 +51,13 @@ import SocialLinks from '../../components/SocialLinks.astro';
     margin-top: 0;
   }
 
+  /* En una columna angosta, el correo no se parte ni se justifica. */
+  .areas .entries li {
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+  }
+
   .areas h2 small {
     display: block;
     font-size: 0.6em;
@@ -56,7 +66,7 @@ import SocialLinks from '../../components/SocialLinks.astro';
     color: var(--color-text-muted);
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 960px) {
     .areas {
       grid-template-columns: 1fr;
     }
