@@ -16,11 +16,13 @@ interface Props {
   alt?: string;
   // Punto de la foto que queda visible al recortarla al formato vertical.
   focus?: string;
+  // Fotos horizontales (p. ej. de grupo): se muestran completas, sin recorte.
+  wide?: boolean;
   // Fotos adicionales, que van debajo de la primera en la misma columna.
-  more?: { src: string; alt: string; focus?: string }[];
+  more?: { src: string; alt: string; focus?: string; wide?: boolean }[];
 }
 
-const { title, note, src, alt = '', focus = 'center', more = [] } = Astro.props;
+const { title, note, src, alt = '', focus = 'center', wide = false, more = [] } = Astro.props;
 
 // La imagen va en su propia columna, al margen del texto, y alterna
 // izquierda / derecha según el orden de la pestaña en el menú.
@@ -30,7 +32,7 @@ const position = index % 2 === 1 ? 'left' : 'right';
 ---
 
 <div class={`with-photo photo-${position}`}>
-  <figure class="photo-slot photo-main" data-page={routeKey}>
+  <figure class:list={['photo-slot photo-main', { 'photo-wide': wide && src }]} data-page={routeKey}>
     {
       src ? (
         <img src={src} alt={alt} style={`object-position: ${focus}`} />
@@ -52,7 +54,7 @@ const position = index % 2 === 1 ? 'left' : 'right';
     more.length > 0 && (
       <div class="photo-more">
         {more.map((photo) => (
-          <figure class="photo-slot">
+          <figure class:list={['photo-slot', { 'photo-wide': photo.wide }]}>
             <img
               src={photo.src}
               alt={photo.alt}
@@ -126,6 +128,14 @@ const position = index % 2 === 1 ? 'left' : 'right';
     overflow: hidden;
   }
 
+  .photo-slot.photo-wide {
+    aspect-ratio: auto;
+  }
+
+  .photo-wide img {
+    height: auto;
+  }
+
   .page-content > h1 {
     margin-top: 0;
   }
@@ -176,6 +186,19 @@ const position = index % 2 === 1 ? 'left' : 'right';
 
     .photo-more::before {
       display: none;
+    }
+
+    /* Si hay fotos horizontales, van una debajo de la otra a todo lo ancho. */
+    .photo-more:has(.photo-wide) {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .photo-main.photo-wide,
+    .photo-more .photo-wide {
+      width: 100%;
+      max-width: 28rem;
+      flex: none;
     }
 
     .photo-more .photo-slot {
