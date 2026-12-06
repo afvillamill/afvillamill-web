@@ -100,13 +100,22 @@ const position = index % 2 === 1 ? 'left' : 'right';
     grid-area: content;
   }
 
+  /*
+    Las fotos adicionales llenan el resto de la columna y se reparten a la
+    misma distancia: el ::before (de altura cero) hace de punto de partida,
+    así que con «space-between» el espacio entre la primera foto y la segunda
+    es igual al de la segunda y la tercera, y la última queda al final.
+  */
   .photo-more {
     grid-area: more;
-    align-self: end;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    padding-top: 2rem;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .photo-more::before {
+    content: '';
   }
 
   .photo-slot {
@@ -149,14 +158,27 @@ const position = index % 2 === 1 ? 'left' : 'right';
       gap: 1.5rem;
     }
 
-    .photo-main,
-    .photo-more {
+    .photo-main {
       width: min(100%, 18rem);
       margin: 0 auto;
     }
 
+    /* En móvil, las fotos adicionales van al final, una junto a la otra. */
     .photo-more {
+      flex-direction: row;
+      justify-content: center;
+      gap: 1rem;
       padding-top: 0.5rem;
+    }
+
+    .photo-more::before {
+      display: none;
+    }
+
+    .photo-more .photo-slot {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 18rem;
     }
   }
 </style>
