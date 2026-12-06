@@ -214,6 +214,7 @@ const position = index % 2 === 1 ? 'left' : 'right';
 
     /* Una sola foto vertical al final no crece más que la primera. */
     .photo-more .photo-slot:only-child:not(.photo-wide) {
+      flex-grow: 1;
       max-width: 18rem;
     }
 
