@@ -1,22 +1,104 @@
 ---
-// Perfiles académicos, en orden alfabético. Se usa en «Sobre mí» y en «Contacto».
+// Perfiles académicos, en orden alfabético, cada uno con su logo.
+// Se usa en «Sobre mí» y en «Contacto».
 const profiles = [
-  { name: 'Academia', href: 'https://independent.academia.edu/AndresFelipeVillamilLozano' },
-  { name: 'Dialnet', href: 'https://dialnet.unirioja.es/metricas/investigadores/4358200/masindicadores' },
-  { name: 'Google Scholar', href: 'https://scholar.google.com/citations?user=809pszwAAAAJ' },
-  { name: 'ORCID', href: 'https://orcid.org/0000-0002-6304-5033', detail: '0000-0002-6304-5033' },
-  { name: 'PhilPeople & PhilPapers', href: 'https://philpeople.org/profiles/andres-felipe-villamil-lozano' },
-  { name: 'ResearchGate', href: 'https://www.researchgate.net/profile/Andres-Felipe-Villamil-Lozano' },
+  { key: 'academia', name: 'Academia', href: 'https://independent.academia.edu/AndresFelipeVillamilLozano' },
+  { key: 'dialnet', name: 'Dialnet', href: 'https://dialnet.unirioja.es/metricas/investigadores/4358200/masindicadores' },
+  { key: 'scholar', name: 'Google Scholar', href: 'https://scholar.google.com/citations?user=809pszwAAAAJ' },
+  { key: 'orcid', name: 'ORCID', href: 'https://orcid.org/0000-0002-6304-5033', detail: '0000-0002-6304-5033' },
+  { key: 'philpeople', name: 'PhilPeople & PhilPapers', href: 'https://philpeople.org/profiles/andres-felipe-villamil-lozano' },
+  { key: 'researchgate', name: 'ResearchGate', href: 'https://www.researchgate.net/profile/Andres-Felipe-Villamil-Lozano' },
 ];
 ---
 
-<ul class="entries">
+<ul class="plain profiles">
   {
     profiles.map((profile) => (
       <li>
-        <a href={profile.href}>{profile.name}</a>
+        <a href={profile.href}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {profile.key === 'academia' && (
+              <g fill="currentColor">
+                <path d="M12 1.5 1.5 7v2h21V7z" />
+                <rect x="3.5" y="10.5" width="2.5" height="8" />
+                <rect x="8.2" y="10.5" width="2.5" height="8" />
+                <rect x="13.3" y="10.5" width="2.5" height="8" />
+                <rect x="18" y="10.5" width="2.5" height="8" />
+                <rect x="1.5" y="19.5" width="21" height="3" />
+              </g>
+            )}
+            {profile.key === 'dialnet' && (
+              <g>
+                <rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor" />
+                <path d="M7.5 5.5h4.2a6.5 6.5 0 0 1 0 13H7.5z" fill="none" style="stroke: var(--color-bg)" stroke-width="2.4" />
+              </g>
+            )}
+            {profile.key === 'scholar' && (
+              <path
+                fill="currentColor"
+                d="M5.24 13.77 0 9.5 12 0l12 9.5-5.24 4.27A7.5 7.5 0 0 0 12 9.5a7.5 7.5 0 0 0-6.76 4.27zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"
+              />
+            )}
+            {profile.key === 'orcid' && (
+              <g>
+                <circle cx="12" cy="12" r="11.5" fill="currentColor" />
+                <rect x="6.3" y="9.6" width="1.9" height="8.4" style="fill: var(--color-bg)" />
+                <circle cx="7.25" cy="7" r="1.2" style="fill: var(--color-bg)" />
+                <path d="M11 9.6h3a4.2 4.2 0 0 1 0 8.4h-3z" fill="none" style="stroke: var(--color-bg)" stroke-width="1.9" />
+              </g>
+            )}
+            {profile.key === 'philpeople' && (
+              <g>
+                <rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor" />
+                <path
+                  d="M5.5 18.5v-13h3.2a3.2 3.2 0 0 1 0 6.4H5.5M13 18.5v-13h3.2a3.2 3.2 0 0 1 0 6.4H13"
+                  fill="none"
+                  style="stroke: var(--color-bg)"
+                  stroke-width="2"
+                />
+              </g>
+            )}
+            {profile.key === 'researchgate' && (
+              <g>
+                <rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor" />
+                <path
+                  d="M5 18.5v-13h3a3 3 0 0 1 0 6H5m3 0 3 7"
+                  fill="none"
+                  style="stroke: var(--color-bg)"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M19.5 9a3.6 3.6 0 0 0-3.2-1.8c-2 0-3.3 1.6-3.3 3.8v2.2c0 2.2 1.3 3.8 3.3 3.8s3.2-1.4 3.2-3.5V12.7h-3"
+                  fill="none"
+                  style="stroke: var(--color-bg)"
+                  stroke-width="2"
+                />
+              </g>
+            )}
+          </svg>
+          {profile.name}
+        </a>
         {profile.detail && <span class="when">({profile.detail})</span>}
       </li>
     ))
   }
 </ul>
+
+<style>
+  .profiles li + li {
+    margin-top: 0.6rem;
+  }
+
+  .profiles a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .profiles svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    flex-shrink: 0;
+  }
+</style>
