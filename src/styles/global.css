@@ -83,6 +83,15 @@ main p + p {
   text-indent: 0.5cm;
 }
 
+/* Párrafos seguidos, sin espacio entre ellos (semblanza y tesis doctoral). */
+main .tight p:has(+ p) {
+  margin-bottom: 0;
+}
+
+main .tight p + p {
+  margin-top: 0;
+}
+
 ul.plain {
   list-style: none;
   padding: 0;
