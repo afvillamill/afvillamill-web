@@ -113,6 +113,20 @@ main h2 {
   margin-bottom: 0.5rem;
 }
 
+/*
+  Mismo espacio (1.5rem) entre el título de la pestaña y lo primero que viene
+  debajo, sea un párrafo, un subtítulo o una lista.
+*/
+main .page-content > h1 {
+  margin-bottom: 1.5rem;
+}
+
+main .page-content > h1 + *,
+main .page-content > h1 + * > :first-child,
+main .page-content > h1 + * > :first-child > :first-child {
+  margin-top: 0;
+}
+
 main h3 {
   font-size: 1.05rem;
   margin: 1.5rem 0 0.5rem;
