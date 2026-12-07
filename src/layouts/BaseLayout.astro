@@ -21,6 +21,8 @@ const routeKey = getRouteKeyFromPath(currentPath);
 
 // Vista previa al compartir el enlace (WhatsApp, Facebook, X, LinkedIn, etc.).
 const siteUrl = 'https://afvillamill.com';
+// Pestaña del navegador: nombre abreviado primero. Al compartir el enlace se usa el nombre completo.
+const tabTitle = `Andrés F. V.-L · ${title}`;
 const pageTitle = `${title} · Andrés F. Villamil-Lozano`;
 const ogImage = `${siteUrl}/images/og.jpg`;
 const ogImageAlt =
@@ -101,7 +103,7 @@ const enHref = routeKey ? routes[routeKey].en : '/en/';
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
-    <title>{pageTitle}</title>
+    <title>{tabTitle}</title>
     <link rel="canonical" href={`${siteUrl}${currentPath}`} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Andrés F. Villamil-Lozano" />
