@@ -1,6 +1,6 @@
 ---
 // Perfiles académicos, en orden alfabético, cada uno con el logo de la plataforma
-// (Simple Icons; Dialnet y PhilPeople, según su logo). De día se ven con sus colores originales;
+// (Simple Icons; Dialnet y PhilPeople, según su logo; en PhilPeople, la «P» blanca es el hueco entre la barra verde y el bloque azul). De día se ven con sus colores originales;
 // de noche toman el color del enlace, como los íconos de las redes sociales, y lo blanco (clase w)
 // desaparece para dejar ver el fondo.
 // Se usa en «Sobre mí» y en «Contacto».
@@ -39,13 +39,13 @@ const profiles = [
             )}
             {profile.key === 'philpeople' && (
               <g>
-                <rect x="0.5" y="0" width="4.5" height="24" rx="2.25" fill="#4C9A4C" />
+                <path class="w" fill="#fff" fill-rule="evenodd" d="M5 0h3.85v24H5z M8.85 0H19.6C21.2 1.4 22 3.4 22 5.8C22 9.4 19.3 11.9 15.5 11.9H8.85z M8.85 0H17.4C19.1 1.4 19.8 3.6 19.8 5.6C19.8 8.6 18 10.8 15 10.8H8.85z" />
+                <path fill="#16A04A" d="M0 0h3.4A1.6 1.6 0 0 1 5 1.6v20.2A2.2 2.2 0 0 1 2.8 24H0z" />
                 <path
-                  fill="#234B9E"
+                  fill="#0B4EA2"
                   fill-rule="evenodd"
-                  d="M8.5 0h13.5a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H8.5a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z M8.5 1.5H16a6 6 0 0 1 0 12h-3.5v9h-4z M12.5 4.3h3.1a3.2 3.2 0 0 1 0 6.4h-3.1z"
+                  d="M8.85 0H24v24H10.35a1.5 1.5 0 0 1-1.5-1.5z M8.85 0H19.6C21.2 1.4 22 3.4 22 5.8C22 9.4 19.3 11.9 15.5 11.9H8.85z M8.85 0H17.4C19.1 1.4 19.8 3.6 19.8 5.6C19.8 8.6 18 10.8 15 10.8H8.85z"
                 />
-                <path class="w" fill="#fff" fill-rule="evenodd" d="M8.5 1.5H16a6 6 0 0 1 0 12h-3.5v9h-4z M12.5 4.3h3.1a3.2 3.2 0 0 1 0 6.4h-3.1z" />
               </g>
             )}
           </svg>
