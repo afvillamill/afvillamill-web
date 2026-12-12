@@ -9,12 +9,26 @@ import Profiles from '../components/Profiles.astro';
   </figure>
   <h1 class="page-title">Sobre mí</h1>
 
-  <p class="callout">
+  <p class="callout" id="email-notice">
     <strong>Aviso:</strong> mi correo institucional
-    <a href="mailto:afvillamill@filosoficas.unam.mx">afvillamill@filosoficas.unam.mx</a> dejará de
-    funcionar a partir del 29 de enero de 2027. Por favor, escríbame a mi correo personal:
+    <a href="mailto:afvillamill@filosoficas.unam.mx">afvillamill@filosoficas.unam.mx</a> <span data-past="dejó de funcionar">dejará de
+    funcionar</span> a partir del 29 de enero de 2027. Por favor, escríbame a mi correo personal:
     <a href="mailto:afvillamill@gmail.com">afvillamill@gmail.com</a>.
   </p>
+  <script is:inline>
+    // Aviso del correo institucional (hora de Ciudad de México): desde el 30 de enero de 2027
+    // pasa a pasado y después del 1 de abril de 2027 desaparece.
+    (function () {
+      var notice = document.getElementById('email-notice');
+      var now = Date.now();
+      if (now >= Date.parse('2027-04-02T00:00:00-06:00')) {
+        notice.remove();
+      } else if (now >= Date.parse('2027-01-30T00:00:00-06:00')) {
+        var verb = notice.querySelector('[data-past]');
+        verb.textContent = verb.dataset.past;
+      }
+    })();
+  </script>
 
   <p class="callout" id="next-event">
     <strong>Próximo evento:</strong> conferencia «Libres ¿para qué?: Decidir, amar y permanecer en

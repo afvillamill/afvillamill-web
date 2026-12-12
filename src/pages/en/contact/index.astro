@@ -11,12 +11,26 @@ import SocialLinks from '../../../components/SocialLinks.astro';
     src="/images/contacto.jpg"
     alt="Portrait of Andrés F. Villamil-Lozano smiling in front of a brick wall"
   >
-  <p class="callout">
+  <p class="callout" id="email-notice">
     <strong>Notice:</strong> my institutional email address
-    <a href="mailto:afvillamill@filosoficas.unam.mx">afvillamill@filosoficas.unam.mx</a> will be
-    deactivated on January 29, 2027. Please write to my personal address:
+    <a href="mailto:afvillamill@filosoficas.unam.mx">afvillamill@filosoficas.unam.mx</a> <span data-past="was deactivated">will be
+    deactivated</span> on January 29, 2027. Please write to my personal address:
     <a href="mailto:afvillamill@gmail.com">afvillamill@gmail.com</a>.
   </p>
+  <script is:inline>
+    // Aviso del correo institucional (hora de Ciudad de México): desde el 30 de enero de 2027
+    // pasa a pasado y después del 30 de junio de 2027 desaparece.
+    (function () {
+      var notice = document.getElementById('email-notice');
+      var now = Date.now();
+      if (now >= Date.parse('2027-07-01T00:00:00-06:00')) {
+        notice.remove();
+      } else if (now >= Date.parse('2027-01-30T00:00:00-06:00')) {
+        var verb = notice.querySelector('[data-past]');
+        verb.textContent = verb.dataset.past;
+      }
+    })();
+  </script>
 
   <div class="areas">
   <section>
