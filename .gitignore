@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# CV en Word (fuentes de los PDF de public/cv; no se publican)
+cv-word/
+~$*.docx
