@@ -109,6 +109,9 @@ const labels = {
         const item = document.createElement('li');
         const link = document.createElement('a');
         link.href = post.link.find((l) => l.rel === 'alternate')?.href ?? BLOG;
+        // BaseLayout abre los enlaces en otra pestaña, pero corre antes de que carguen las entradas.
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
         link.lang = 'es';
         link.textContent = post.title.$t;
         // La fecha tal como la muestra el blog, sin pasarla a la zona horaria de quien visita.
