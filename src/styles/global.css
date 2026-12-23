@@ -118,6 +118,7 @@ main h2 {
   debajo, sea un párrafo, un subtítulo o una lista.
 */
 main .page-content > h1 {
+  margin-top: 0;
   margin-bottom: 1.5rem;
 }
 
@@ -203,6 +204,11 @@ ul.entries li .when {
 
 a.url {
   word-break: break-all;
+}
+
+/* Direcciones cortas: pasan enteras al renglón siguiente, sin guion de corte. */
+a.site {
+  white-space: nowrap;
 }
 
 /* Imágenes ampliables */

@@ -1,0 +1,162 @@
+---
+// Entradas de «Marginal» (Blogger), agrupadas por etiqueta y, en cada etiqueta, de la más
+// reciente a la más antigua. Se leen del blog cada vez que alguien abre la pestaña, así que
+// las entradas nuevas o programadas aparecen solas, sin volver a publicar el sitio.
+import { getLocaleFromPath } from '../i18n/ui';
+
+const locale = getLocaleFromPath(new URL(Astro.request.url).pathname);
+const labels = {
+  es: {
+    order:
+      'Entradas por etiqueta, en orden alfabético; en cada etiqueta, de la más reciente a la más antigua',
+    loading: 'Cargando las entradas…',
+    empty: 'Todavía no hay entradas publicadas.',
+    error: 'No se pudieron cargar las entradas. Puede leerlas directamente en el blog.',
+    untagged: 'Sin etiqueta',
+  },
+  en: {
+    order: 'Posts by label, in alphabetical order; within each label, from most recent to oldest',
+    loading: 'Loading posts…',
+    empty: 'No posts have been published yet.',
+    error: 'The posts could not be loaded. You can read them directly on the blog.',
+    untagged: 'Unlabeled',
+  },
+}[locale];
+---
+
+<div
+  id="blog-posts"
+  data-locale={locale}
+  data-empty={labels.empty}
+  data-error={labels.error}
+  data-untagged={labels.untagged}
+>
+  <p class="order-note">{labels.order}</p>
+  <p class="status" role="status">{labels.loading}</p>
+  <noscript><p>{labels.error}</p></noscript>
+</div>
+
+<script>
+  const BLOG = 'https://afvillamill.blogspot.com';
+  const PAGE_SIZE = 150;
+
+  interface Entry {
+    title: { $t: string };
+    published: { $t: string };
+    category?: { term: string }[];
+    link: { rel: string; href: string }[];
+  }
+  interface Feed {
+    openSearch$totalResults: { $t: string };
+    entry?: Entry[];
+  }
+
+  // Blogger no permite leer sus entradas con fetch desde otro dominio; sí, como script.
+  function loadPage(start: number): Promise<Feed> {
+    return new Promise((resolve, reject) => {
+      const callback = `blogPosts${start}`;
+      const script = document.createElement('script');
+      const timer = setTimeout(() => finish(() => reject(new Error('timeout'))), 15000);
+      function finish(done: () => void) {
+        clearTimeout(timer);
+        // Queda una función vacía por si la respuesta llega después del límite de tiempo.
+        (window as any)[callback] = () => {};
+        script.remove();
+        done();
+      }
+      (window as any)[callback] = (data: { feed: Feed }) => finish(() => resolve(data.feed));
+      script.onerror = () => finish(() => reject(new Error('network')));
+      script.src = `${BLOG}/feeds/posts/summary?alt=json-in-script&orderby=published&max-results=${PAGE_SIZE}&start-index=${start}&callback=${callback}`;
+      document.head.append(script);
+    });
+  }
+
+  async function loadAll(): Promise<Entry[]> {
+    const entries: Entry[] = [];
+    let total = 0;
+    do {
+      const feed = await loadPage(entries.length + 1);
+      total = Number(feed.openSearch$totalResults.$t);
+      if (!feed.entry?.length) break;
+      entries.push(...feed.entry);
+    } while (entries.length < total);
+    return entries;
+  }
+
+  function render(root: HTMLElement, entries: Entry[]) {
+    const locale = root.dataset.locale === 'en' ? 'en-US' : 'es-CO';
+    const byDate = [...entries].sort(
+      (a, b) => Date.parse(b.published.$t) - Date.parse(a.published.$t),
+    );
+    const groups = new Map<string, Entry[]>();
+    const untagged: Entry[] = [];
+    for (const entry of byDate) {
+      if (!entry.category?.length) untagged.push(entry);
+      for (const { term } of entry.category ?? []) {
+        groups.set(term, [...(groups.get(term) ?? []), entry]);
+      }
+    }
+    const sorted = [...groups].sort(([a], [b]) => a.localeCompare(b, 'es'));
+
+    function addSection(name: string, posts: Entry[], lang?: string) {
+      const section = document.createElement('section');
+      const heading = document.createElement('h2');
+      heading.textContent = name;
+      if (lang) heading.lang = lang;
+      const list = document.createElement('ul');
+      list.className = 'entries';
+      for (const post of posts) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = post.link.find((l) => l.rel === 'alternate')?.href ?? BLOG;
+        link.lang = 'es';
+        link.textContent = post.title.$t;
+        // La fecha tal como la muestra el blog, sin pasarla a la zona horaria de quien visita.
+        const day = post.published.$t.slice(0, 10);
+        const when = document.createElement('time');
+        when.className = 'when';
+        when.dateTime = day;
+        when.textContent = `${new Date(`${day}T00:00:00Z`).toLocaleDateString(locale, {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC',
+        })}.`;
+        item.append(link, /[.!?…]$/.test(post.title.$t.trim()) ? ' ' : '. ', when);
+        list.append(item);
+      }
+      section.append(heading, list);
+      root.append(section);
+    }
+
+    for (const [name, posts] of sorted) addSection(name, posts, 'es');
+    if (untagged.length) addSection(root.dataset.untagged!, untagged);
+  }
+
+  const root = document.getElementById('blog-posts');
+  const status = root?.querySelector<HTMLElement>('.status');
+  if (root && status) {
+    loadAll()
+      .then((entries) => {
+        if (entries.length) {
+          render(root, entries);
+          status.remove();
+        } else {
+          status.textContent = root.dataset.empty!;
+        }
+      })
+      .catch(() => {
+        status.textContent = root.dataset.error!;
+      });
+  }
+</script>
+
+<style>
+  .order-note {
+    margin-top: 1.5rem;
+  }
+
+  .status {
+    text-indent: 0;
+  }
+</style>

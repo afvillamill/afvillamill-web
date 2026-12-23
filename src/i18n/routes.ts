@@ -8,6 +8,9 @@ export const routes = {
   activities: { es: '/comunidad/', en: '/en/community/' },
   cv: { es: '/cv/', en: '/en/cv/' },
   contact: { es: '/contacto/', en: '/en/contact/' },
+  // Va al final (aunque en el menú esté antes) porque no lleva foto: así no altera
+  // la alternancia izquierda / derecha de las fotos en las demás pestañas.
+  blog: { es: '/blog/', en: '/en/blog/' },
 } as const;
 
 export type RouteKey = keyof typeof routes;
