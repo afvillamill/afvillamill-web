@@ -11,7 +11,7 @@ import BlogPosts from '../../../components/BlogPosts.astro';
     alt="Two people smile, sitting on a stone wall, with the city and a cloudy sky behind them"
   >
     <p class="bio">
-      Just another philosophy blog (in Spanish), with no aim other than sharing and building community:<br />
+      Just another philosophy blog (in Spanish), with no aim other than sharing and building community:
       <a class="site" href="https://afvillamill.blogspot.com">afvillamill.blogspot.com</a>
     </p>
     <BlogPosts />
@@ -22,5 +22,10 @@ import BlogPosts from '../../../components/BlogPosts.astro';
   /* Mismo formato que la semblanza de «Sobre mí». */
   .bio {
     font-size: 1.125rem;
+    /* Sin partir palabras ni justificar: la dirección va entera junto al texto,
+       sin que se abran huecos en el renglón. */
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    text-align: left;
   }
 </style>
