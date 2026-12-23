@@ -36,7 +36,7 @@ export const ui = {
   },
   en: {
     nav: {
-      home: 'About me',
+      home: 'About',
       research: 'Research',
       publications: 'Publications',
       talks: 'Talks',

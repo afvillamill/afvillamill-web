@@ -1,10 +1,14 @@
 ---
-// Las referencias son iguales en español y en inglés; solo cambian los títulos de sección.
+import { getLocaleFromPath } from '../i18n/ui';
+
+// Las referencias son iguales en español y en inglés; solo cambian los títulos de sección,
+// la descripción de la reseña y la abreviatura de «suplemento».
 interface Props {
   labels: { articles: string; chapters: string; reviews: string; fullText: string };
 }
 
 const { labels } = Astro.props;
+const en = getLocaleFromPath(new URL(Astro.request.url).pathname) === 'en';
 ---
 
 <section>
@@ -49,7 +53,7 @@ const { labels } = Astro.props;
     </li>
     <li>
       Villamil-Lozano, Andrés F. (2017). Experiencia y cuerpo animado en el espectro autista.
-      Evaluando los alcances y límites del DSM-5. <em>Ideas y Valores</em>, <em>66</em>(Supl. 3),
+      Evaluando los alcances y límites del DSM-5. <em>Ideas y Valores</em>, <em>66</em>({en ? 'Suppl.' : 'Supl.'} 3),
       137–156.
       <a class="url" href="https://doi.org/10.15446/ideasyvalores.v66n3Supl.65637">https://doi.org/10.15446/ideasyvalores.v66n3Supl.65637</a>
     </li>
@@ -73,8 +77,8 @@ const { labels } = Astro.props;
   <h2>{labels.reviews}</h2>
   <ul class="entries">
     <li>
-      Villamil-Lozano, Andrés F. (2011). [Reseña del artículo «Los éxtasis metafísicos en los
-      pensamientos de Schopenhauer y De Quincey», de Sandra Baquedano Jer, <em>Discusiones
+      Villamil-Lozano, Andrés F. (2011). {en ? '[Review of the article “' : '[Reseña del artículo «'}Los éxtasis metafísicos en los
+      pensamientos de Schopenhauer y De Quincey{en ? ',” by' : '», de'} Sandra Baquedano Jer, <em>Discusiones
       Filosóficas</em>, 10(15), 2009, 97–111]. <em>Ideas y Valores</em>, <em>60</em>(146), 211–213.
       <a class="full-text" href="https://revistas.unal.edu.co/index.php/idval/article/view/36763">{labels.fullText}</a>
     </li>
