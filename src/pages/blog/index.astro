@@ -5,11 +5,18 @@ import BlogPosts from '../../components/BlogPosts.astro';
 
 <BaseLayout title="Blog">
   <div class="page-content">
-    <h1>Blog</h1>
-    <p class="callout">
-      <strong>Marginal.</strong> Un blog más de filosofía, sin ninguna pretensión distinta a compartir y
-      a generar comunidad: <a class="site" href="https://afvillamill.blogspot.com">afvillamill.blogspot.com</a>
+    <h1>Blog – Marginal</h1>
+    <p class="bio">
+      Un blog más de filosofía, sin ninguna pretensión distinta a compartir y a generar comunidad:<br />
+      <a class="site" href="https://afvillamill.blogspot.com">afvillamill.blogspot.com</a>
     </p>
     <BlogPosts />
   </div>
 </BaseLayout>
+
+<style>
+  /* Mismo formato que la semblanza de «Sobre mí». */
+  .bio {
+    font-size: 1.125rem;
+  }
+</style>
