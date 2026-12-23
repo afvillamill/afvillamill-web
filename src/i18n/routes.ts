@@ -1,3 +1,4 @@
+// El orden es el del menú: de él depende que las fotos alternen izquierda / derecha (PhotoSlot).
 export const routes = {
   home: { es: '/', en: '/en/' },
   research: { es: '/investigacion/', en: '/en/research/' },
@@ -5,12 +6,10 @@ export const routes = {
   talks: { es: '/ponencias/', en: '/en/talks/' },
   teaching: { es: '/docencia/', en: '/en/teaching/' },
   outreach: { es: '/divulgacion/', en: '/en/outreach/' },
+  blog: { es: '/blog/', en: '/en/blog/' },
   activities: { es: '/comunidad/', en: '/en/community/' },
   cv: { es: '/cv/', en: '/en/cv/' },
   contact: { es: '/contacto/', en: '/en/contact/' },
-  // Va al final (aunque en el menú esté antes) para no alterar la
-  // alternancia izquierda / derecha de las fotos en las demás pestañas.
-  blog: { es: '/blog/', en: '/en/blog/' },
 } as const;
 
 export type RouteKey = keyof typeof routes;
