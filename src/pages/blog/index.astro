@@ -12,7 +12,7 @@ import BlogPosts from '../../components/BlogPosts.astro';
   >
     <p class="bio">
       Un blog más de filosofía, sin ninguna pretensión distinta a compartir y a generar comunidad:
-      <a class="site" href="https://afvillamill.blogspot.com">afvillamill.blogspot.com</a>
+      <a class="site" href="https://afvillamill.blogspot.com">afvillamill.<wbr />blogspot.com</a>
     </p>
     <BlogPosts />
   </PhotoSlot>
@@ -22,10 +22,5 @@ import BlogPosts from '../../components/BlogPosts.astro';
   /* Mismo formato que la semblanza de «Sobre mí». */
   .bio {
     font-size: 1.125rem;
-    /* Sin partir palabras ni justificar: la dirección va entera junto al texto,
-       sin que se abran huecos en el renglón. */
-    hyphens: manual;
-    -webkit-hyphens: manual;
-    text-align: left;
   }
 </style>

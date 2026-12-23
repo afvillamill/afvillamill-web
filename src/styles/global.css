@@ -206,9 +206,10 @@ a.url {
   word-break: break-all;
 }
 
-/* Direcciones cortas: pasan enteras al renglón siguiente, sin guion de corte. */
+/* Direcciones cortas: solo se parten donde haya un <wbr>, sin guion de corte. */
 a.site {
-  white-space: nowrap;
+  hyphens: manual;
+  -webkit-hyphens: manual;
 }
 
 /* Imágenes ampliables */

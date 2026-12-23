@@ -163,9 +163,9 @@ const labels = {
     text-indent: 0;
   }
 
-  /* Los títulos no se justifican: al pasar la fecha al renglón siguiente, se abrían
-     huecos entre las palabras. (Global: la lista se crea al cargar las entradas.) */
-  :global(#blog-posts .entries li) {
-    text-align: left;
+  /* La fecha puede partirse entre renglones: si pasara entera al siguiente, el título
+     justificado se llenaría de huecos. (Global: la lista se crea al cargar las entradas.) */
+  :global(#blog-posts .entries li .when) {
+    white-space: normal;
   }
 </style>
