@@ -26,3 +26,7 @@ pnpm-debug.log*
 # CV en Word (fuentes de los PDF de public/cv; no se publican)
 cv-word/
 ~$*.docx
+
+# Fotos originales del iPhone (llevan la ubicación); a la web van las .jpg
+*.HEIC
+*.heic

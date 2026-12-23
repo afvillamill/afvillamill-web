@@ -1,17 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoSlot from '../../components/PhotoSlot.astro';
 import BlogPosts from '../../components/BlogPosts.astro';
 ---
 
 <BaseLayout title="Blog">
-  <div class="page-content">
-    <h1>Blog – Marginal</h1>
+  <PhotoSlot
+    title="Blog – Marginal"
+    src="/images/blog.jpg"
+    alt="Dos personas sonríen sentadas en un muro de piedra, con la ciudad y un cielo nublado de fondo"
+  >
     <p class="bio">
       Un blog más de filosofía, sin ninguna pretensión distinta a compartir y a generar comunidad:<br />
       <a class="site" href="https://afvillamill.blogspot.com">afvillamill.blogspot.com</a>
     </p>
     <BlogPosts />
-  </div>
+  </PhotoSlot>
 </BaseLayout>
 
 <style>

@@ -162,4 +162,10 @@ const labels = {
   .status {
     text-indent: 0;
   }
+
+  /* Los títulos no se justifican: al pasar la fecha al renglón siguiente, se abrían
+     huecos entre las palabras. (Global: la lista se crea al cargar las entradas.) */
+  :global(#blog-posts .entries li) {
+    text-align: left;
+  }
 </style>
